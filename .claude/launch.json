@@ -1,0 +1,21 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "blue-creative-dev",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "dev",
+        "--",
+        "--port",
+        "3011"
+      ],
+      "port": 3011
+    },
+    {
+      "name": "blue-creative-prod",
+      "url": "http://localhost:3012"
+    }
+  ]
+}
