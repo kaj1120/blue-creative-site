@@ -53,8 +53,9 @@ the auto-scrolling browser frame, the phone grid, the live-embed toggle).
    (`src/app/api/contact/route.ts`) reads `SMTP_*` or `RESEND_API_KEY` from
    the environment; on Vercel these are project environment variables. With
    none set the form only logs submissions server-side.
-6. `tools/invoice/` is internal billing tooling, not part of the website
-   build. Leave it alone unless the task is about invoices.
+6. Billing / invoicing has its own repo, `kaj1120/blue-creative-invoice`
+   (locally `~/Projects/blue-creative-invoice`). Nothing in this repo is
+   about invoices.
 
 ## Working together (git)
 
