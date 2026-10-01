@@ -80,7 +80,7 @@ export function getProject(slug: string) {
 export const recentDeliveries = [
   { src: "/images/recent-deliveries.jpg", href: "/projects", alt: "Recent deliveries" },
   { src: "/images/cases/ufc-hero.jpg", href: "/projects/advanced-shopify-infrastructure-for-subscription-growth", alt: "Advanced Shopify Infrastructure for Subscription Growth" },
-  { src: "/images/cases/calsec-cover.jpg", href: "/projects/website-design-branding-landing-page", alt: "Website & Visual Identity" },
+  { src: "/images/cases/calsec-carousel.jpg", href: "/projects/website-design-branding-landing-page", alt: "Website & Visual Identity" },
   { src: "/images/cases/aurcore-hero.jpg", href: "/projects/x-asvii", alt: "Ecommerce All-in-One" },
   { src: "/images/cases/paira-cover.jpg", href: "/projects/viuso-lui", alt: "Mobile App Dev" },
 ];
