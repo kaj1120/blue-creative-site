@@ -28,7 +28,7 @@ export const projects: Project[] = [
     title: "Website & VI",
     cardTitle: "Website & VI",
     tags: ["Website", "Branding", "Landing Page"],
-    cover: "/images/cases/calsec-hero.jpg",
+    cover: "/images/cases/calsec-cover.jpg",
     coverW: 2880,
     coverH: 1800,
     link: "https://californiasec.com/",
@@ -80,7 +80,7 @@ export function getProject(slug: string) {
 export const recentDeliveries = [
   { src: "/images/recent-deliveries.jpg", href: "/projects", alt: "Recent deliveries" },
   { src: "/images/cases/ufc-hero.jpg", href: "/projects/advanced-shopify-infrastructure-for-subscription-growth", alt: "Advanced Shopify Infrastructure for Subscription Growth" },
-  { src: "/images/cases/calsec-hero.jpg", href: "/projects/website-design-branding-landing-page", alt: "Website & Visual Identity" },
+  { src: "/images/cases/calsec-carousel.jpg", href: "/projects/website-design-branding-landing-page", alt: "Website & Visual Identity" },
   { src: "/images/cases/aurcore-hero.jpg", href: "/projects/x-asvii", alt: "Ecommerce All-in-One" },
   { src: "/images/cases/paira-cover.jpg", href: "/projects/viuso-lui", alt: "Mobile App Dev" },
 ];
