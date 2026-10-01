@@ -59,10 +59,20 @@ the auto-scrolling browser frame, the phone grid, the live-embed toggle).
 
 ## Working together (git)
 
+Vercel (Pro team, owner Jasper / GitHub `kaj1120`) only deploys commits
+whose **author** is a member of the Vercel team. Jasper is the only member,
+so production must always be an owner-authored commit. The workflow that
+satisfies this:
+
+- **Mike (`miketjyang-jpg`) never pushes to `main`.** Every change goes on a
+  branch and becomes a pull request. Preview deployments for the branch work
+  as usual. Pushing to `main` directly would be blocked by Vercel, not
+  deployed.
+- **Jasper merges the PR** on GitHub with "Merge pull request" (the repo
+  only allows merge commits; squash and rebase are disabled). The merge
+  commit is authored by Jasper, so Vercel deploys it to production.
+- Jasper's own small edits can be committed on `main` and pushed directly.
 - Start every session with `git pull --rebase origin main`.
-- Small copy or content edits: commit on `main` and push.
-- Anything larger (a new section, a layout change): work on a branch, open a
-  PR; Vercel comments a preview URL on the PR. Merge when it looks right.
 - Commit at the end of each round of work and push; a commit that only
   lives on one laptop is invisible to the other partner and to Vercel.
 - Never run `vercel --prod` by hand. Production is whatever is on `main`.
@@ -71,8 +81,11 @@ the auto-scrolling browser frame, the phone grid, the live-embed toggle).
 
 GitHub → Vercel is connected (project `blue-creative-site`).
 
-- push to `main` → production build → https://blue-creative-site.vercel.app
+- merge (or push) to `main` as Jasper → production build →
+  https://blue-creative-site.vercel.app
 - push a branch / open a PR → preview deployment with its own URL
+- a commit by anyone who is not a Vercel team member → Vercel marks it
+  BLOCKED ("Git author must have access"); fix by having Jasper merge it
 
 A build failure shows up on the commit in GitHub and in the Vercel
 dashboard; `npm run build` locally reproduces it.
