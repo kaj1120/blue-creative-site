@@ -8,8 +8,8 @@
   1781
  ],
  "calsec-hero.jpg": [
-  2880,
-  1800
+  2000,
+  904
  ],
  "ks-hero.jpg": [
   2880,
@@ -170,5 +170,9 @@
  "paira-cover.jpg": [
   2880,
   1800
+ ],
+ "calsec-cover.jpg": [
+  1446,
+  904
  ]
 }
