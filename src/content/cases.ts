@@ -61,8 +61,8 @@ export const caseStudies: CaseStudy[] = [
         label: "Overview",
         heading: "A subscription business that had outgrown its setup.",
         body: [
-          "UFC Ignite sells chef-made performance meals on a recurring plan, backed by UFC Performance Institute trainers and athletes. The brand had launched on a standard Shopify subscription build that worked for day one, but not for where the business was heading.",
-          "We transformed that build into a more scalable commerce system. Beyond storefront design, the project required us to solve for subscription flexibility, backend stability, and operational efficiency.",
+          "UFC Ignite sells chef-made performance meals on a recurring plan, backed by UFC Performance Institute trainers and athletes. The store originally ran on WooCommerce, a setup that worked for day one but not for where the business was heading.",
+          "We moved it to Shopify and transformed it into a more scalable commerce system. Beyond storefront design, the project required us to solve for subscription flexibility, backend stability, and operational efficiency.",
         ],
       },
       {
@@ -71,7 +71,7 @@ export const caseStudies: CaseStudy[] = [
         label: "Challenge",
         heading: "Storefront design was the easy part.",
         body: [
-          "Off-the-shelf subscription apps forced customers into rigid plans and forced the team into manual work: plan changes, skipped weeks and meal swaps all landed in a support inbox instead of the system.",
+          "The original WooCommerce setup relied on off-the-shelf subscription plugins that forced customers into rigid plans and forced the team into manual work: plan changes, skipped weeks and meal swaps all landed in a support inbox instead of the system.",
           "Every promotion also put pressure on the backend. The platform needed to stay reliable during spikes, keep orders and fulfilment in sync, and free the team from repetitive operations.",
         ],
       },
