@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
@@ -23,6 +24,9 @@ export const metadata: Metadata = {
   icons: { icon: "/favicon-mark.png", apple: "/favicon-mark.png" },
 };
 
+// Analytics only on the production deployment, so previews and local dev do not pollute the numbers.
+const analyticsOn = process.env.VERCEL_ENV === "production" && Boolean(site.gaId);
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={inter.variable}>
@@ -30,6 +34,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />
+        {analyticsOn && (
+          <>
+            <Script src={`https://www.googletagmanager.com/gtag/js?id=${site.gaId}`} strategy="afterInteractive" />
+            <Script id="ga4" strategy="afterInteractive">
+              {`window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}gtag('js', new Date());gtag('config', '${site.gaId}');`}
+            </Script>
+          </>
+        )}
       </body>
     </html>
   );

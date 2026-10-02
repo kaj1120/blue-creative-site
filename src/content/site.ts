@@ -2,6 +2,8 @@ export const site = {
   name: "Blue Creative",
   tagline: "More than Agency",
   url: "https://bluecreativeus.com",
+  /** Google Analytics 4 measurement ID (same property the Framer site reported to). Loaded on production builds only. */
+  gaId: "G-6SB2DDZ70N",
   description:
     "From product design to development, from UI UX to go-to-market, tasks that used to require multiple employees are now covered by an all-inclusive package",
   email: "info@bluecreativeus.com",
