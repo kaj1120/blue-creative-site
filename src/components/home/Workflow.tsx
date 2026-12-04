@@ -25,7 +25,7 @@ export function Workflow() {
           <RevealWords
             as="h2"
             className="t-h2 text-ink md:sticky md:top-[150px]"
-            segments={["No guesswork, just a clear path from ", { text: "ideas → results.", className: "text-blue" }]}
+            segments={["No guesswork, just a clear path from ", { text: "manual work → systems.", className: "text-blue" }]}
           />
 
           <div className="flex flex-col gap-2">

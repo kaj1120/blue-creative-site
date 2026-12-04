@@ -5,8 +5,14 @@ import { Container } from "@/components/SectionLabel";
 import { PageTitle } from "@/components/PageHero";
 import { Reveal } from "@/components/Reveal";
 import { projects } from "@/content/projects";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "Case Study" };
+export const metadata: Metadata = pageMetadata({
+  title: "Case Studies",
+  description:
+    "Selected work by Blue Creative: Shopify and subscription commerce, a custom order management system, an AI mobile app, corporate websites and brand identity.",
+  path: "/projects",
+});
 
 export default function ProjectsPage() {
   return (

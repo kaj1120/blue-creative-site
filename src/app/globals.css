@@ -137,10 +137,11 @@ body {
 .prose-bc li { margin: 0.35em 0; }
 .prose-bc li p { margin: 0; }
 .prose-legal { color: var(--color-ink); }
-.prose-legal h4 { font-size: 28px; margin-top: 2.4em; }
+.prose-legal h2 { font-size: 28px; line-height: 1.3; margin-top: 2.4em; }
 .prose-legal p, .prose-legal li { color: var(--color-ink); }
 @media (max-width: 767px) {
   .prose-bc h2 { font-size: 32px; } .prose-bc h3 { font-size: 28px; } .prose-bc h4 { font-size: 24px; }
+  .prose-legal h2 { font-size: 24px; }
 }
 
 /* ---------- Form ---------- */

@@ -16,7 +16,7 @@ export function Hero() {
           <Reveal variant="fade" delay={100} className="md:col-start-1 md:row-start-1 md:w-[575px]">
             <HeroTags />
           </Reveal>
-          <RevealWords as="h1" className="t-h1 text-[#141111] md:col-start-2 md:row-span-2 md:row-start-1" segments={["End-to-end", "\n", "Digital", "\n", "Service"]} mdBreaks />
+          <RevealWords as="h1" className="t-h1 text-[#141111] md:col-start-2 md:row-span-2 md:row-start-1" segments={["Messy Ops,", "\n", "Built Into", "\n", "Systems."]} mdBreaks />
           <Reveal delay={350} className="md:col-start-1 md:row-start-2">
             <p className="hidden items-center gap-2 text-[16px] font-medium uppercase leading-none tracking-[0.05em] text-[#141111] md:flex">
               <span className="scroll-track" aria-hidden>

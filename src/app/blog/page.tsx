@@ -4,8 +4,14 @@ import { PageTitle } from "@/components/PageHero";
 import { Reveal } from "@/components/Reveal";
 import { BlogCard } from "@/components/BlogCard";
 import { blogIntro, blogPosts } from "@/content/blog";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "Blogs" };
+export const metadata: Metadata = pageMetadata({
+  title: "Blog",
+  description:
+    "Insights from Blue Creative on brand identity, Shopify and e-commerce, SaaS and app development, and growth for startups and brands in the US market.",
+  path: "/blog",
+});
 
 export default function BlogPage() {
   return (

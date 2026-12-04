@@ -3,7 +3,9 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { Container } from "@/components/SectionLabel";
 import { Reveal, RevealWords } from "@/components/Reveal";
-import { blogPosts, getPost } from "@/content/blog";
+import { blogPosts, getPost, isoDate } from "@/content/blog";
+import { JsonLd } from "@/components/JsonLd";
+import { blogPostingLd, breadcrumbLd, pageMetadata } from "@/lib/seo";
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -15,21 +17,40 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params;
   const p = getPost(slug);
   if (!p) return {};
-  const plain = p.body.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim().slice(0, 160);
-  return { title: p.title, description: plain, openGraph: { images: [p.cover], type: "article" } };
+  return pageMetadata({
+    title: p.title,
+    description: p.excerpt,
+    path: `/blog/${p.slug}`,
+    image: { url: p.cover, width: p.coverW, height: p.coverH, alt: p.title },
+    publishedTime: isoDate(p.date),
+  });
 }
 
 export default async function BlogPostPage({ params }: Params) {
   const { slug } = await params;
   const p = getPost(slug);
   if (!p) notFound();
+  const path = `/blog/${p.slug}`;
+  const published = isoDate(p.date);
 
   return (
     <article className="page-slide pb-[100px] md:pb-[160px]">
+      <JsonLd
+        data={[
+          blogPostingLd({ title: p.title, excerpt: p.excerpt, path, image: p.cover, datePublished: published, keywords: p.tags }),
+          breadcrumbLd([
+            { name: "Home", path: "/" },
+            { name: "Blog", path: "/blog" },
+            { name: p.title, path },
+          ]),
+        ]}
+      />
       <Container className="pt-8 md:pt-[60px]">
         <div className="mx-auto max-w-[700px]">
           <Reveal variant="fade" delay={100}>
-            <p className="t-small text-muted">{p.date}</p>
+            <time dateTime={published} className="t-small block text-muted">
+              {p.date}
+            </time>
           </Reveal>
           <RevealWords as="h1" className="t-h2 mt-4 text-ink" segments={[p.title]} delay={200} />
           <Reveal variant="fade" delay={500}>

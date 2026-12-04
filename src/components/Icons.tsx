@@ -42,6 +42,15 @@ export const BoxIcon = (p: P) => (
   </svg>
 );
 
+export const SystemIcon = (p: P) => (
+  <svg {...base} {...p}>
+    <rect x="3" y="3" width="6" height="6" rx="1.5" />
+    <rect x="15" y="3" width="6" height="6" rx="1.5" />
+    <rect x="9" y="15" width="6" height="6" rx="1.5" />
+    <path d="M9 6h6M6 9v3h12V9M12 12v3" />
+  </svg>
+);
+
 export const SmileIcon = (p: P) => (
   <svg {...base} strokeWidth={2} {...p}>
     <circle cx="8" cy="8" r="1" fill="currentColor" />
