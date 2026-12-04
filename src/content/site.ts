@@ -17,8 +17,8 @@ export const site = {
   description:
     "Orders, shipping, subscriptions and reconciliation shouldn’t run on spreadsheets and inboxes. We map how your business actually works and build it into one connected system, with the storefront, brand and website on top.",
   email: "info@bluecreativeus.com",
-  phone: "+1 (734)596-9032",
-  phoneHref: "tel:+17345969032",
+  phone: "+1 (734)358-8173",
+  phoneHref: "tel:+17343588173",
   contactPhone: "+1 734-358-8173",
   address: "Mountain View, CA, 94040",
   linkedin: "https://www.linkedin.com/company/blue-creative-us/?viewAsMember=true",
