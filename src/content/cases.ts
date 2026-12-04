@@ -445,8 +445,7 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: "custom-order-management-system",
     eyebrow: "Confidential client · Enterprise OMS",
-    title: "Web App Dev",
-    seoTitle: "Custom Order Management System (OMS) Design & Architecture",
+    title: "Custom Order Management System (OMS)",
     tagline: "Zero-to-one design and architecture for an enterprise-grade Order Management System, delivered with a global development team.",
     cover: { src: "/images/cases/oms-screens.png", w: 1816, h: 1105, alt: "OMS interface screens" },
     heroBg: "linear-gradient(135deg, #12122a 0%, #2d2b8f 60%, #8f8bff 140%)",

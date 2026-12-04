@@ -61,8 +61,8 @@ export const projects: Project[] = [
   },
   {
     slug: "custom-order-management-system",
-    title: "Web App Dev",
-    cardTitle: "Web App Dev",
+    title: "Custom Order Management System (OMS)",
+    cardTitle: "Custom OMS",
     tags: ["ToB", "OMS"],
     cover: "/images/project-web-app.jpg",
     coverW: 1920,

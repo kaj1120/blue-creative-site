@@ -15,7 +15,7 @@ export const site = {
   /** Google Analytics 4 measurement ID (same property the Framer site reported to). Loaded on production builds only. */
   gaId: "G-6SB2DDZ70N",
   description:
-    "From product design to development, from UI UX to go-to-market, tasks that used to require multiple employees are now covered by an all-inclusive package",
+    "Orders, shipping, subscriptions and reconciliation shouldn’t run on spreadsheets and inboxes. We map how your business actually works and build it into one connected system, with the storefront, brand and website on top.",
   email: "info@bluecreativeus.com",
   phone: "+1 (734)596-9032",
   phoneHref: "tel:+17345969032",
@@ -48,6 +48,10 @@ export const footerLegal = [
 ];
 
 export const heroTags = [
+  "Ops Automation",
+  "System Integration",
+  "OMS",
+  "Subscriptions",
   "SEO & GEO",
   "Web Design",
   "App Develop",
@@ -67,6 +71,17 @@ export const clients = [
 ];
 
 export const services = [
+  {
+    title: "Operations Systems & Integrations",
+    body: "We turn manual, spreadsheet-driven operations into connected systems, so orders, fulfillment, subscriptions and finance run on software instead of on people.",
+    icon: "system",
+    points: [
+      { label: "Orders", text: "Custom OMS and multi-channel order aggregation" },
+      { label: "Fulfillment", text: "Fulfillment sync, warehouse / 3PL integration and shipment tracking" },
+      { label: "Subscriptions", text: "Subscription logic, self-service customer portal, skips and swaps" },
+      { label: "Finance", text: "Automated reconciliation of Shopify and Stripe payouts with QuickBooks or Xero" },
+    ],
+  },
   {
     title: "Brand Strategy & Identity",
     body: "Strategic identities that communicate your story clearly, setting your brand apart and building authentic connections with your audience.",
@@ -105,10 +120,10 @@ export const presenceTags = [
 ];
 
 export const workflow = [
-  { n: "01", title: "Discovery", body: "Deep understanding of your business, forming the foundation for an impactful strategy." },
-  { n: "02", title: "Design", body: "Crafting innovative concepts and user-focused designs that effectively speak to your audience." },
-  { n: "03", title: "Development", body: "Turning ideas into projects, built with precision, delivered on time, and fully optimized for results." },
-  { n: "04", title: "Launch", body: "Deploying your project, monitoring performance, and refining strategies for ongoing success." },
+  { n: "01", title: "Process Mapping", body: "We map how orders, inventory, shipping, subscriptions and money actually move today, spreadsheets and workarounds included." },
+  { n: "02", title: "System Modeling", body: "We turn that map into a system design: entities, roles, states and rules, plus the screens people will use, agreed before anything is built." },
+  { n: "03", title: "Integration & Build", body: "We build the system and connect it to the tools you already run, like Shopify, Stripe, your 3PL and QuickBooks or Xero, replacing manual steps with automation." },
+  { n: "04", title: "Launch & Iterate", body: "We launch in stages, watch the data, and keep improving the system as your volume, channels and team grow." },
 ];
 
 /** Counters animate from `from` to `to`, exactly like the original (5→20, 1→3, 88→100). */
@@ -189,6 +204,7 @@ export const pricing = {
       { name: "Full Website", price: "from $2999" },
       { name: "Branding Package", price: "from $1999" },
       { name: "Packaging Design", price: "from $1499" },
+      { name: "Operations System", price: "custom quote" },
     ],
     cta: "Get a Custom Quote",
     ctaNote: "We’ll tailor the quote to your timeline, goals, and budget.",
@@ -203,6 +219,18 @@ export const faq = [
   {
     q: "What if I don’t know exactly what I need?",
     a: "No problem. We’ll help you figure it out. Whether it’s a quick call or a deeper discovery session, we’ll guide you through it.",
+  },
+  {
+    q: "Can you connect Shopify with our warehouse / 3PL?",
+    a: "Yes. We connect Shopify to your warehouse or 3PL through their API, or scheduled file exchanges where there isn’t one, so orders go out automatically and tracking numbers, inventory and returns come back without anyone re-typing them.",
+  },
+  {
+    q: "Do you replace our existing tools or integrate with them?",
+    a: "We integrate first. If a tool does its job, we connect it. We only build custom software where off-the-shelf tools force your team into manual work or workarounds.",
+  },
+  {
+    q: "How do you handle reconciliation between payment processors and accounting?",
+    a: "We match payouts from Shopify Payments, Stripe or PayPal to the orders, fees and refunds behind them, then post clean entries to QuickBooks or Xero. Anything that doesn’t match is flagged for review instead of discovered at month-end.",
   },
   {
     q: "Can I request just one service?",
@@ -225,6 +253,7 @@ export const contactForm = {
     "Product & UX",
     "Marketing & Growth",
     "Web/System Development",
+    "Operations / System Integration",
     "Performance & Tech Optimization",
     "Full End-to-End Build",
     "Others",
