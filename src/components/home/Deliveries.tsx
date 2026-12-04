@@ -9,7 +9,7 @@ function LogoRow() {
     <ul className="flex shrink-0 items-center gap-[64px] pr-[64px] md:gap-[110px] md:pr-[110px]" aria-hidden>
       {clients.map((c) => (
         <li key={c.name} className="flex shrink-0 items-center">
-          <Image src={c.src} alt="" width={c.w} height={c.h} className="h-[20px] w-auto object-contain opacity-90 [filter:grayscale(1)] md:h-[26px]" />
+          <Image src={c.src} alt={c.name} width={c.w} height={c.h} className="h-[20px] w-auto object-contain opacity-90 [filter:grayscale(1)] md:h-[26px]" />
         </li>
       ))}
     </ul>

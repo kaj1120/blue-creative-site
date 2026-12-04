@@ -28,6 +28,8 @@ export type CaseStudy = {
   slug: string;
   eyebrow: string;
   title: string;
+  /** Page <title> when the visible title is too short to describe the work; falls back to `title` */
+  seoTitle?: string;
   tagline: string;
   cover: Media;
   /** CSS background for the hero media card */
@@ -128,6 +130,7 @@ export const caseStudies: CaseStudy[] = [
     slug: "website-design-branding-landing-page",
     eyebrow: "California Securities, K&S Logistics, Enova Science, Shipiep, Memorytone · Corporate web",
     title: "Website & Visual Identity",
+    seoTitle: "Corporate Website Design & Visual Identity",
     tagline: "Full-service corporate websites, from the first creative concept to official launch.",
     cover: img("calsec-hero.jpg", "California Securities website, live at californiasec.com"),
     heroBg: "linear-gradient(135deg, #0a1240 0%, #1512b7 60%, #6d5cff 130%)",
@@ -235,9 +238,10 @@ export const caseStudies: CaseStudy[] = [
   },
 
   {
-    slug: "x-asvii",
+    slug: "aurcore-shopify-ecommerce",
     eyebrow: "AurCore · B2B hardware e-commerce",
     title: "Ecommerce All-in-One",
+    seoTitle: "Shopify E-commerce Design & Build for a B2B Hardware Brand",
     tagline: "End-to-end Shopify design, content and media for a data-center switch brand, launched before the holiday deadline.",
     cover: img("aurcore-hero.jpg", "AurCore Shopify storefront, live at shop.aurcore.net"),
     heroBg: "linear-gradient(135deg, #061a3a 0%, #0a3eff 65%, #7bb4ff 140%)",
@@ -327,9 +331,10 @@ export const caseStudies: CaseStudy[] = [
   },
 
   {
-    slug: "viuso-lui",
+    slug: "paira-ai-mobile-app",
     eyebrow: "Paira · AI-powered matching app",
     title: "Mobile App Dev",
+    seoTitle: "AI Matching Mobile App: Product Architecture & UX/UI",
     tagline: "Zero-to-one product architecture and UX/UI for an AI matching app that brings the next key person into your life.",
     cover: img("paira-cover.jpg", "Paira 2.0: bring the next key person to your life"),
     heroBg: "linear-gradient(135deg, #161616 0%, #0a0a0a 100%)",
@@ -438,9 +443,10 @@ export const caseStudies: CaseStudy[] = [
   },
 
   {
-    slug: "glasso",
+    slug: "custom-order-management-system",
     eyebrow: "Confidential client · Enterprise OMS",
     title: "Web App Dev",
+    seoTitle: "Custom Order Management System (OMS) Design & Architecture",
     tagline: "Zero-to-one design and architecture for an enterprise-grade Order Management System, delivered with a global development team.",
     cover: { src: "/images/cases/oms-screens.png", w: 1816, h: 1105, alt: "OMS interface screens" },
     heroBg: "linear-gradient(135deg, #12122a 0%, #2d2b8f 60%, #8f8bff 140%)",

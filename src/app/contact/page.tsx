@@ -4,8 +4,14 @@ import { Reveal, RevealWords } from "@/components/Reveal";
 import { BuildingIcon, MailIcon, PhoneIcon } from "@/components/Icons";
 import { ContactForm } from "@/components/ContactForm";
 import { site } from "@/content/site";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "Contact", description: "Contact Us for a Free Brand Audit" };
+export const metadata: Metadata = pageMetadata({
+  title: "Contact",
+  description:
+    "Contact Blue Creative for a free brand audit or a project quote: Shopify stores, web and mobile apps, custom systems, branding, and technical SEO & GEO.",
+  path: "/contact",
+});
 
 function Info({ icon, label, children }: { icon: React.ReactNode; label: string; children: React.ReactNode }) {
   return (

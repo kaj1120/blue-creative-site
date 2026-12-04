@@ -2,6 +2,16 @@ export const site = {
   name: "Blue Creative",
   tagline: "More than Agency",
   url: "https://bluecreativeus.com",
+  /** Home page <title> and default meta description (other pages set their own in their page.tsx) */
+  seo: {
+    title: "Blue Creative – Shopify, Custom Systems & Web Development Agency",
+    description:
+      "Blue Creative designs and builds Shopify stores, web and mobile apps, and custom order and subscription systems, plus brand identity and technical SEO & GEO.",
+  },
+  /** Square logo used in structured data */
+  logo: "/images/bc-mark.png",
+  /** Default social share image (1200×630) */
+  ogImage: "/og-default.png",
   /** Google Analytics 4 measurement ID (same property the Framer site reported to). Loaded on production builds only. */
   gaId: "G-6SB2DDZ70N",
   description:
@@ -74,7 +84,7 @@ export const services = [
   },
   {
     title: "E-commerce Solution",
-    body: "Distinctive, memorable packaging designs crafted to catch attention, communicate product value, and drive consumer action.",
+    body: "Shopify stores built to convert, from storefront design and product content to subscriptions, checkout and the backend integrations behind them.",
     icon: "box",
   },
 ] as const;
