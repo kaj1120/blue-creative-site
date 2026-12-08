@@ -4,6 +4,8 @@ The company site, https://bluecreativeus.com, rebuilt from Framer as a
 Next.js app. Two partners edit it, each with Claude Code, through the shared
 GitHub repo `kaj1120/blue-creative-site`. Pushing `main` deploys production.
 
+**This repository is public.** Anyone can read every file and every commit.
+
 ## Stack and commands
 
 Next.js 15 (App Router) + TypeScript + Tailwind CSS v4. Node 20+.
@@ -49,43 +51,48 @@ the auto-scrolling browser frame, the phone grid, the live-embed toggle).
 4. **Animations** are `Reveal` / `RevealWords` (scroll-in), the `.marquee`
    tickers, `.page-slide` on detail pages, `HeroTags` (Matter.js physics).
    Keep them; do not add animation libraries.
-5. **No secrets in the repo.** `.env*` is git-ignored. The contact form
-   (`src/app/api/contact/route.ts`) reads `SMTP_*` or `RESEND_API_KEY` from
-   the environment; on Vercel these are project environment variables. With
-   none set the form only logs submissions server-side.
-6. Billing / invoicing has its own repo, `kaj1120/blue-creative-invoice`
-   (locally `~/Projects/blue-creative-invoice`). Nothing in this repo is
-   about invoices.
+5. **Nothing private goes in this repo, ever.** It is public. No API keys
+   or passwords, no `.env` files (they are git-ignored), no client contracts,
+   prices quoted to clients, invoices, internal notes or personal contact
+   details. Only what the website itself shows. A secret pushed by mistake
+   stays readable in history: rotate it immediately, then remove it. The
+   contact form (`src/app/api/contact/route.ts`) reads `RESEND_API_KEY` and
+   `CONTACT_TO` from Vercel's project environment variables.
+6. Billing / invoicing has its own private repo,
+   `kaj1120/blue-creative-invoice` (locally `~/Projects/blue-creative-invoice`).
+   Nothing in this repo is about invoices.
+7. **Commit email**: commits are public, so author emails must be GitHub
+   no-reply addresses, not personal ones. Jasper's local config here uses
+   `112519109+kaj1120@users.noreply.github.com`; both partners keep
+   "Keep my email addresses private" on in GitHub → Settings → Emails so web
+   merges use the no-reply address too.
 
 ## Working together (git)
 
-Vercel (Pro team, owner Jasper / GitHub `kaj1120`) only deploys commits
-whose **author** is a member of the Vercel team. Jasper is the only member,
-so production must always be an owner-authored commit. The workflow that
-satisfies this:
+Both partners can merge and deploy. Vercel's commit-author check only
+applies to private repositories, so commits and merges by either partner
+deploy normally.
 
-- **Mike (`miketjyang-jpg`) never pushes to `main`.** Every change goes on a
-  branch and becomes a pull request. Preview deployments for the branch work
-  as usual. Pushing to `main` directly would be blocked by Vercel, not
-  deployed.
-- **Jasper merges the PR** on GitHub with "Merge pull request" (the repo
-  only allows merge commits; squash and rebase are disabled). The merge
-  commit is authored by Jasper, so Vercel deploys it to production.
-- Jasper's own small edits can be committed on `main` and pushed directly.
 - Start every session with `git pull --rebase origin main`.
+- Small copy or content edits: commit on `main` and push.
+- Anything larger (a new section, a layout change): work on a branch, open
+  a PR, check the preview URL Vercel posts, then merge.
 - Commit at the end of each round of work and push; a commit that only
   lives on one laptop is invisible to the other partner and to Vercel.
 - Never run `vercel --prod` by hand. Production is whatever is on `main`.
+- Pull requests from forks by people outside the team are not built until
+  someone approves them in Vercel. Do not approve a fork PR from a stranger.
 
 ## Deploy
 
-GitHub → Vercel is connected (project `blue-creative-site`).
+GitHub → Vercel is connected (project `blue-creative-site`, team owned by
+Jasper).
 
-- merge (or push) to `main` as Jasper → production build →
-  https://blue-creative-site.vercel.app
+- merge or push to `main` → production build → https://bluecreativeus.com
 - push a branch / open a PR → preview deployment with its own URL
-- a commit by anyone who is not a Vercel team member → Vercel marks it
-  BLOCKED ("Git author must have access"); fix by having Jasper merge it
 
 A build failure shows up on the commit in GitHub and in the Vercel
 dashboard; `npm run build` locally reproduces it.
+
+`kaj1120/blue-creative-site-private-archive` is the old private copy of this
+repo, archived and read-only. Do not use it.
