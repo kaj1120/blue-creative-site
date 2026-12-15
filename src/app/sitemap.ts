@@ -9,6 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const latestPost = postDates.sort().at(-1);
   return [
     { url: `${base}/`, changeFrequency: "monthly", priority: 1 },
+    { url: `${base}/services/operations-systems`, changeFrequency: "monthly", priority: 0.9 },
     { url: `${base}/projects`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${base}/blog`, lastModified: latestPost, changeFrequency: "weekly", priority: 0.8 },
     { url: `${base}/contact`, changeFrequency: "yearly", priority: 0.6 },

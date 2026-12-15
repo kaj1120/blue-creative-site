@@ -74,11 +74,11 @@ export function websiteLd() {
   };
 }
 
-export function faqLd() {
+export function faqLd(items: { q: string; a: string }[] = faq) {
   return {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+    mainEntity: items.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
   };
 }
 
@@ -103,5 +103,23 @@ export function blogPostingLd(p: { title: string; excerpt: string; path: string;
     keywords: p.keywords.join(", "),
     author: { "@id": orgId },
     publisher: { "@id": orgId },
+  };
+}
+
+export function serviceLd(s: { name: string; description: string; path: string; offers: string[] }) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: s.name,
+    serviceType: s.name,
+    description: s.description,
+    url: abs(s.path),
+    provider: { "@id": orgId },
+    areaServed: { "@type": "Country", name: "United States" },
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: s.name,
+      itemListElement: s.offers.map((o) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: o } })),
+    },
   };
 }

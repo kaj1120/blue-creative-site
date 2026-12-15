@@ -6,11 +6,13 @@ import { MinusIcon, PlusIcon } from "./Icons";
 import { Reveal } from "./Reveal";
 import { cn } from "@/lib/cn";
 
-export function FAQ() {
+type Item = { q: string; a: string };
+
+export function FAQ({ items = faq }: { items?: Item[] }) {
   const [open, setOpen] = useState<number | null>(null);
   return (
     <div className="flex flex-col gap-[14px]">
-      {faq.map((f, i) => {
+      {items.map((f, i) => {
         const isOpen = open === i;
         return (
           <Reveal key={f.q} variant="scale" delay={i * 60} className="rounded-[20px] bg-white">

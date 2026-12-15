@@ -49,6 +49,8 @@ body {
 .t-big { font-size: 70px; line-height: 1.2; letter-spacing: -0.04em; font-weight: 600; }
 .t-num { font-size: 40px; line-height: 1.2; letter-spacing: -0.04em; font-weight: 600; }
 .t-title { font-size: 84px; line-height: 0.95; letter-spacing: -0.05em; font-weight: 600; }
+/* .t-title for long single words ("Operations") that would overflow a phone screen */
+@media (max-width: 767px) { .t-title.t-title-long { font-size: 62px; } }
 .t-label { font-size: 18px; line-height: 1.4; letter-spacing: -0.04em; font-weight: 600; font-variant-numeric: slashed-zero; font-feature-settings: "zero", "cv11", "cv03", "cv04", "cv09"; }
 .t-logo { font-size: 40px; line-height: 1; letter-spacing: -0.04em; font-weight: 900; font-style: italic; }
 
