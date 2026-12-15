@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Container, SectionLabel } from "@/components/SectionLabel";
 import { Reveal, RevealWords } from "@/components/Reveal";
-import { BoxIcon, ChartIcon, MobileIcon, StrategyIcon, SystemIcon } from "@/components/Icons";
+import { ArrowRightIcon, BoxIcon, ChartIcon, MobileIcon, StrategyIcon, SystemIcon } from "@/components/Icons";
 import { services } from "@/content/site";
 
 const icons = { system: SystemIcon, strategy: StrategyIcon, mobile: MobileIcon, chart: ChartIcon, box: BoxIcon };
@@ -30,6 +30,11 @@ export function Services() {
                 <h3 className="t-h3 order-1 text-ink md:order-3 md:text-right">{s.title}</h3>
                 <Icon className="order-2 size-11 text-blue" />
                 <p className="t-p order-3 max-w-[440px] text-muted md:order-1">{s.body}</p>
+                {"href" in s && (
+                  <Link href={s.href} prefetch={false} className="t-p order-5 inline-flex items-center gap-2 text-blue hover:underline md:col-span-3">
+                    Learn how we build operations systems <ArrowRightIcon className="size-4" />
+                  </Link>
+                )}
                 {"points" in s && (
                   <ul className="order-4 mt-4 grid grid-cols-1 gap-[14px] sm:grid-cols-2 md:col-span-3 md:mt-2 md:grid-cols-4">
                     {s.points.map((pt) => (

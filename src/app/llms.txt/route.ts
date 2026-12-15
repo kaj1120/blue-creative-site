@@ -1,6 +1,7 @@
 import { site, services } from "@/content/site";
 import { caseStudies } from "@/content/cases";
 import { blogPosts } from "@/content/blog";
+import { opsModules, opsPath, opsSeo } from "@/content/operations";
 
 // llms.txt (https://llmstxt.org): a plain-text summary of the site for AI assistants and answer engines.
 export const dynamic = "force-static";
@@ -17,6 +18,12 @@ export function GET() {
     "## Services",
     "",
     ...services.map((s) => `- ${s.title}: ${s.body}`),
+    "",
+    `## ${opsSeo.title}`,
+    "",
+    `[${opsSeo.title}](${u(opsPath)}): ${opsSeo.description}`,
+    "",
+    ...opsModules.items.map((m) => `- ${m.title}: ${m.body} (${m.points.join(", ")})`),
     "",
     "## Case studies",
     "",

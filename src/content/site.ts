@@ -37,6 +37,7 @@ export const nav = [
 export const footerNav = [
   { label: "Cases", href: "/projects" },
   { label: "Services", href: "/#services" },
+  { label: "Operations Systems", href: "/services/operations-systems" },
   { label: "Blog", href: "/blog" },
   { label: "Pricing", href: "/#pricing" },
   { label: "Contact", href: "/contact" },
@@ -73,6 +74,7 @@ export const clients = [
 export const services = [
   {
     title: "Operations Systems & Integrations",
+    href: "/services/operations-systems",
     body: "We turn manual, spreadsheet-driven operations into connected systems, so orders, fulfillment, subscriptions and finance run on software instead of on people.",
     icon: "system",
     points: [
@@ -222,14 +224,20 @@ export const faq = [
   },
   {
     q: "Can you connect Shopify with our warehouse / 3PL?",
+    /** also shown on the operations systems page */
+    ops: true,
     a: "Yes. We connect Shopify to your warehouse or 3PL through their API, or scheduled file exchanges where there isn’t one, so orders go out automatically and tracking numbers, inventory and returns come back without anyone re-typing them.",
   },
   {
     q: "Do you replace our existing tools or integrate with them?",
+    /** also shown on the operations systems page */
+    ops: true,
     a: "We integrate first. If a tool does its job, we connect it. We only build custom software where off-the-shelf tools force your team into manual work or workarounds.",
   },
   {
     q: "How do you handle reconciliation between payment processors and accounting?",
+    /** also shown on the operations systems page */
+    ops: true,
     a: "We match payouts from Shopify Payments, Stripe or PayPal to the orders, fees and refunds behind them, then post clean entries to QuickBooks or Xero. Anything that doesn’t match is flagged for review instead of discovered at month-end.",
   },
   {
