@@ -127,6 +127,113 @@ export const caseStudies: CaseStudy[] = [
   },
 
   {
+    slug: "shipiep-shipping-platform",
+    eyebrow: "Shipiep · Intertrans Express Padala · Logistics platform",
+    title: "US to Philippines Shipping Platform",
+    seoTitle: "Online Booking, Quote & Tracking Platform for US–Philippines Air Cargo",
+    tagline: "Turning a branch-and-phone padala service into one system: instant quotes, online booking with instant labels, tracking, and the warehouse back office behind them.",
+    cover: img("shipiep-hero.jpg", "Shipiep homepage: ship from the US to the Philippines"),
+    heroBg: "linear-gradient(135deg, #0d1b4d 0%, #1f3fa8 60%, #f5c518 150%)",
+    meta: [
+      { label: "Client", value: "Shipiep (Intertrans Express Padala)" },
+      { label: "Industry", value: "Logistics · US–Philippines air cargo" },
+      { label: "Services", value: "Brand & web design, quote engine, booking flow, tracking, agent portal, operations back office" },
+      { label: "Platform", value: "Custom web platform" },
+      { label: "Live site", value: "shipiep.com", href: "https://www.shipiep.com/" },
+    ],
+    blocks: [
+      {
+        type: "text",
+        n: "01",
+        label: "Overview",
+        heading: "A padala service, rebuilt as a platform.",
+        body: [
+          "Shipiep is the consumer brand of Intertrans Express Padala, backed by Intertrans Express, a freight forwarder operating since 1999. Families across the US use it to send padala, parcels for loved ones, to the Philippines by air through a consolidation hub in Alhambra, California.",
+          "We designed and built shipiep.com as the operating front of the business: customers price a parcel, book it, print a label and follow it home without visiting a branch or calling the office.",
+        ],
+      },
+      {
+        type: "text",
+        n: "02",
+        label: "Challenge",
+        heading: "Every shipment started with a phone call.",
+        body: [
+          "Quotes, bookings and status questions ran through the office and partner agents. Pricing depends on chargeable weight, origin state, destination province and how the parcel reaches the hub, so a customer couldn’t know the cost until someone worked it out for them.",
+          "The service needed to work for customers anywhere in the US, not only those near the warehouse, and stay simple enough for first-time shippers sending a box home.",
+        ],
+      },
+      { type: "image", media: img("shipiep-quote.jpg", "Quick Fee Estimate: origin state, destination province, drop-off option, weight and dimensions, with the estimated fee", "Instant estimates. Chargeable weight, route and drop-off option priced in one step, with a direct path into booking."), frame: "browser", bg: "#f4f4f4" },
+      {
+        type: "text",
+        n: "03",
+        label: "Approach",
+        heading: "One flow from quote to doorstep.",
+        body: [
+          "We mapped the shipment end to end, from the first price check to delivery in the Philippines, and turned each step into part of a single system.",
+          "A quote engine prices parcels on chargeable weight (dimensional or actual, whichever is higher) for every US state and Philippine region. A six-step booking flow takes the customer from addresses to payment and generates the shipping label instantly. Parcels reach the hub by UPS from anywhere in the US or by drop-off, and customers track them across eight milestones, up to 25 tracking numbers at once. Partner agents work from their own portal, and the operations team runs every order from one management panel.",
+        ],
+        did: [
+          "Brand & web design",
+          "Quote engine",
+          "Chargeable-weight pricing",
+          "6-step booking flow",
+          "Address verification",
+          "Online payment",
+          "Instant label generation",
+          "8-milestone tracking",
+          "Agent portal",
+          "Operations panel",
+          "Barcode scan in & out",
+          "Cargo manifests",
+          "Shipping guides & promos",
+        ],
+      },
+      { type: "image", media: img("shipiep-booking.jpg", "Create Shipment: six steps from shipping details to confirmation", "The booking flow. Shipping details, package, service, charges, payment and confirmation, with the label generated at the end."), frame: "browser", bg: "#f4f4f4" },
+      {
+        type: "phones",
+        heading: "Built for the phone in your pocket",
+        intro: "Pricing, booking and tracking all work on a phone, from the hero to the last step of checkout.",
+        items: [
+          img("shipiep-home-mobile.jpg", "Shipiep mobile homepage with Create Shipment and tracking", "01 · Start or track a shipment"),
+          img("shipiep-quote-mobile.jpg", "Quick Fee Estimate on mobile", "02 · Price it first"),
+          img("shipiep-wizard-mobile.jpg", "Create Shipment steps on mobile", "03 · Book in six steps"),
+        ],
+        bg: "#ffffff",
+      },
+      {
+        type: "text",
+        n: "04",
+        label: "Behind the counter",
+        heading: "The warehouse runs on the same system.",
+        body: [
+          "Every online booking lands in Shipiep Managepanel, the operations back office we built for the team. Orders can be filtered by order, UPS or partner tracking number, agent, pickup method, order status and payment status, then exported, batch-printed or grouped into a cargo manifest in a few clicks.",
+          "At the warehouse, staff scan parcels in and out with a barcode scanner. Each scan updates the order on the spot, which is what moves the customer’s tracking forward, while UPS shipments, master shipments, promo codes and customer emails are managed alongside the orders.",
+        ],
+      },
+      { type: "image", media: img("shipiep-admin-list.jpg", "Shipiep Managepanel order list with filters and batch actions: export, batch print, cargo manifest, payment and logistics status updates", "The order list. Filters for every identifier and status, and batch actions for printing, manifests and status updates."), frame: "card", bg: "#f4f4f4" },
+      { type: "image", media: img("shipiep-admin-scan.jpg", "Scan In & Out: inbound and outbound scanning by order, UPS or partner number, one by one or in batches", "Scan in & out. A barcode scan submits itself and updates the order, one parcel at a time or in batches."), frame: "card", bg: "#f4f4f4" },
+      scroll("shipiep-page.jpg", "shipiep.com, live site", "https://www.shipiep.com/", "shipiep.com, live. Hover to pause, or open it live inside the frame.", "https://www.shipiep.com/"),
+      {
+        type: "text",
+        n: "05",
+        label: "Outcome",
+        heading: "A shipping counter that never closes.",
+        body: [
+          "Customers can now price, book, pay and track a shipment on their own, at any hour and from any state. Agents and the warehouse team work from the same system, so a booking made online is the same record that gets scanned, manifested and flown.",
+        ],
+      },
+      {
+        type: "outcomes",
+        items: [
+          { title: "Self-service booking", body: "Quote, book, pay and print a label online, with no branch visit and no phone call." },
+          { title: "Transparent pricing", body: "Customers see the estimated fee and the chargeable weight behind it before they pack." },
+          { title: "One system, front to back", body: "Bookings, payments, warehouse scans and manifests share one record, so tracking updates come from the work itself." },
+        ],
+      },
+    ],
+  },
+
+  {
     slug: "website-design-branding-landing-page",
     eyebrow: "California Securities, K&S Logistics, Enova Science, Shipiep, Memorytone · Corporate web",
     title: "Website & Visual Identity",
