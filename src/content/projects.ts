@@ -24,6 +24,18 @@ export const projects: Project[] = [
       "We empowered the client to evolve their standard setup into a high-performance, customized subscription commerce system. By harmonizing customer experience with complex backend logic and operational workflows, we delivered a unified platform designed for seamless scale and long-term reliability.",
   },
   {
+    slug: "shipiep-shipping-platform",
+    title: "US to Philippines Shipping Platform",
+    cardTitle: "Shipping Platform",
+    tags: ["Logistics", "Booking", "Tracking", "Web App"],
+    cover: "/images/cases/shipiep-hero.jpg",
+    coverW: 2880,
+    coverH: 1800,
+    link: "https://www.shipiep.com/",
+    description:
+      "A self-service platform and warehouse back office for a US to Philippines air cargo service: instant quotes, online booking with instant labels, eight-milestone tracking, barcode scanning and cargo manifests.",
+  },
+  {
     slug: "website-design-branding-landing-page",
     title: "Website & VI",
     cardTitle: "Website & VI",
