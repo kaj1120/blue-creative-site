@@ -28,8 +28,10 @@ export type CaseStudy = {
   slug: string;
   eyebrow: string;
   title: string;
-  /** Page <title> when the visible title is too short to describe the work; falls back to `title` */
+  /** Page <title> (keep it under ~44 characters; " - Blue Creative" is appended); falls back to `title` */
   seoTitle?: string;
+  /** Meta description (150–160 characters) when the tagline is too short for one; falls back to `tagline` */
+  seoDescription?: string;
   tagline: string;
   cover: Media;
   /** CSS background for the hero media card */
@@ -46,6 +48,8 @@ export const caseStudies: CaseStudy[] = [
     slug: "advanced-shopify-infrastructure-for-subscription-growth",
     eyebrow: "UFC Ignite · Subscription commerce",
     title: "Advanced Shopify Infrastructure for Subscription Growth",
+    seoTitle: "UFC Ignite: Shopify Subscription Platform",
+    seoDescription: "How we moved UFC Ignite from WooCommerce to Shopify and rebuilt its subscriptions: a self-service customer portal, subscription logic and automated fulfillment.",
     tagline: "Turning a standard subscription storefront into a commerce system built to scale.",
     cover: img("ufc-hero.jpg", "UFC Ignite storefront, live at ufcignite.com"),
     heroBg: "linear-gradient(135deg, #1a1a1a 0%, #3a0a0f 55%, #c8102e 130%)",
@@ -130,7 +134,8 @@ export const caseStudies: CaseStudy[] = [
     slug: "shipiep-shipping-platform",
     eyebrow: "Shipiep · Intertrans Express Padala · Logistics platform",
     title: "US to Philippines Shipping Platform",
-    seoTitle: "Online Booking, Quote & Tracking Platform for US–Philippines Air Cargo",
+    seoTitle: "Shipiep: US–Philippines Shipping Platform",
+    seoDescription: "How we turned a padala air-cargo service into one system: instant quotes, online booking with labels, parcel tracking and the warehouse back office behind it.",
     tagline: "Turning a branch-and-phone padala service into one system: instant quotes, online booking with instant labels, tracking, and the warehouse back office behind them.",
     cover: img("shipiep-hero.jpg", "Shipiep homepage: ship from the US to the Philippines"),
     heroBg: "linear-gradient(135deg, #0d1b4d 0%, #1f3fa8 60%, #f5c518 150%)",
@@ -238,6 +243,7 @@ export const caseStudies: CaseStudy[] = [
     eyebrow: "California Securities, K&S Logistics, Enova Science, Shipiep, Memorytone · Corporate web",
     title: "Website & Visual Identity",
     seoTitle: "Corporate Website Design & Visual Identity",
+    seoDescription: "Corporate websites and visual identities for California Securities, K&S Logistics, Enova Science, Shipiep and Memorytone, from first concept to launch.",
     tagline: "Full-service corporate websites, from the first creative concept to official launch.",
     cover: img("calsec-hero.jpg", "California Securities website, live at californiasec.com"),
     heroBg: "linear-gradient(135deg, #0a1240 0%, #1512b7 60%, #6d5cff 130%)",
@@ -347,8 +353,8 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: "aurcore-shopify-ecommerce",
     eyebrow: "AurCore · B2B hardware e-commerce",
-    title: "Ecommerce All-in-One",
-    seoTitle: "Shopify E-commerce Design & Build for a B2B Hardware Brand",
+    title: "Shopify Store Design & Build for B2B Hardware",
+    seoTitle: "AurCore: Shopify Store for B2B Hardware",
     tagline: "End-to-end Shopify design, content and media for a data-center switch brand, launched before the holiday deadline.",
     cover: img("aurcore-hero.jpg", "AurCore Shopify storefront, live at shop.aurcore.net"),
     heroBg: "linear-gradient(135deg, #061a3a 0%, #0a3eff 65%, #7bb4ff 140%)",
@@ -440,8 +446,8 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: "paira-ai-mobile-app",
     eyebrow: "Paira · AI-powered matching app",
-    title: "Mobile App Dev",
-    seoTitle: "AI Matching Mobile App: Product Architecture & UX/UI",
+    title: "AI Matching App: Product Architecture & UX/UI",
+    seoTitle: "Paira: AI Matching App Product & UX Design",
     tagline: "Zero-to-one product architecture and UX/UI for an AI matching app that brings the next key person into your life.",
     cover: img("paira-cover.jpg", "Paira 2.0: bring the next key person to your life"),
     heroBg: "linear-gradient(135deg, #161616 0%, #0a0a0a 100%)",

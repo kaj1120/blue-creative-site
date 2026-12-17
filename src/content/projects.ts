@@ -49,7 +49,7 @@ export const projects: Project[] = [
   },
   {
     slug: "aurcore-shopify-ecommerce",
-    title: "Ecommerce All-in-One",
+    title: "Shopify Store Design & Build for B2B Hardware",
     cardTitle: "Ecommerce All-in-One",
     tags: ["Shopify", "E-commerce"],
     cover: "/images/cases/aurcore-hero.jpg",
@@ -61,7 +61,7 @@ export const projects: Project[] = [
   },
   {
     slug: "paira-ai-mobile-app",
-    title: "Mobile App Dev",
+    title: "AI Matching App: Product Architecture & UX/UI",
     cardTitle: "Mobile App Dev",
     tags: ["AI Native", "Mobile", "UX/UI"],
     cover: "/images/cases/paira-cover.jpg",
@@ -93,6 +93,6 @@ export const recentDeliveries = [
   { src: "/images/recent-deliveries.jpg", href: "/projects", alt: "Recent deliveries" },
   { src: "/images/cases/ufc-hero.jpg", href: "/projects/advanced-shopify-infrastructure-for-subscription-growth", alt: "Advanced Shopify Infrastructure for Subscription Growth" },
   { src: "/images/cases/calsec-carousel.jpg", href: "/projects/website-design-branding-landing-page", alt: "Website & Visual Identity" },
-  { src: "/images/cases/aurcore-hero.jpg", href: "/projects/aurcore-shopify-ecommerce", alt: "Ecommerce All-in-One" },
-  { src: "/images/cases/paira-cover.jpg", href: "/projects/paira-ai-mobile-app", alt: "Mobile App Dev" },
+  { src: "/images/cases/aurcore-hero.jpg", href: "/projects/aurcore-shopify-ecommerce", alt: "Shopify Store Design & Build for B2B Hardware" },
+  { src: "/images/cases/paira-cover.jpg", href: "/projects/paira-ai-mobile-app", alt: "AI Matching App: Product Architecture & UX/UI" },
 ];

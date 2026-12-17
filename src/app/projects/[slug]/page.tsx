@@ -16,8 +16,8 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const c = getCase(slug);
   if (!c) return {};
   return pageMetadata({
-    title: `${c.seoTitle ?? c.title} · Case Study`,
-    description: c.tagline,
+    title: c.seoTitle ?? c.title,
+    description: c.seoDescription ?? c.tagline,
     path: `/projects/${c.slug}`,
     image: { url: c.cover.src, width: c.cover.w, height: c.cover.h, alt: c.cover.alt },
   });

@@ -14,14 +14,20 @@ type Props = {
   threshold?: number;
   id?: string;
   style?: React.CSSProperties;
+  /**
+   * Above-the-fold content: play the same entrance as a CSS animation from first paint,
+   * without waiting for JavaScript or scrolling. Keeps the page's main content (its LCP)
+   * from staying invisible until hydration.
+   */
+  instant?: boolean;
 };
 
 /** Scroll-triggered appear effect (fade-up with blur, scale, clip-from-left, slide). */
-export function Reveal({ as: Tag = "div", className, children, delay = 0, variant = "up", threshold = 0.15, id, style }: Props) {
+export function Reveal({ as: Tag = "div", className, children, delay = 0, variant = "up", threshold = 0.15, id, style, instant = false }: Props) {
   const ref = useRef<HTMLElement | null>(null);
   useEffect(() => {
     const el = ref.current;
-    if (!el) return;
+    if (!el || instant) return;
     const io = new IntersectionObserver(
       (entries) => {
         for (const e of entries) {
@@ -35,19 +41,19 @@ export function Reveal({ as: Tag = "div", className, children, delay = 0, varian
     );
     io.observe(el);
     return () => io.disconnect();
-  }, [threshold, variant]);
+  }, [threshold, variant, instant]);
   if (variant === "clip") {
     // a fully clipped element never "intersects", so observe a plain wrapper and clip the child
     return (
       <Tag ref={ref} id={id} className="rv-wrap">
-        <div className={cn("rv rv-clip h-full", className)} style={{ ...style, ["--d" as string]: `${delay}ms` }}>
+        <div className={cn("rv rv-clip h-full", instant && "rv-now", className)} style={{ ...style, ["--d" as string]: `${delay}ms` }}>
           {children}
         </div>
       </Tag>
     );
   }
   return (
-    <Tag ref={ref} id={id} className={cn("rv", `rv-${variant}`, className)} style={{ ...style, ["--d" as string]: `${delay}ms` }}>
+    <Tag ref={ref} id={id} className={cn("rv", `rv-${variant}`, instant && "rv-now", className)} style={{ ...style, ["--d" as string]: `${delay}ms` }}>
       {children}
     </Tag>
   );
@@ -63,14 +69,16 @@ type WordsProps = {
   delay?: number;
   /** keep the "\n" breaks only from md up (mobile wraps naturally) */
   mdBreaks?: boolean;
+  /** Above-the-fold heading: animate from first paint, without waiting for JavaScript (see Reveal) */
+  instant?: boolean;
 };
 
 /** Word-by-word blur/rise reveal, mirroring the original per-glyph text animation. */
-export function RevealWords({ as: Tag = "h2", className, segments, id, delay = 0, mdBreaks = false }: WordsProps) {
+export function RevealWords({ as: Tag = "h2", className, segments, id, delay = 0, mdBreaks = false, instant = false }: WordsProps) {
   const ref = useRef<HTMLElement | null>(null);
   useEffect(() => {
     const el = ref.current;
-    if (!el) return;
+    if (!el || instant) return;
     const io = new IntersectionObserver(
       (entries) => {
         for (const e of entries) {
@@ -84,11 +92,11 @@ export function RevealWords({ as: Tag = "h2", className, segments, id, delay = 0
     );
     io.observe(el);
     return () => io.disconnect();
-  }, []);
+  }, [instant]);
 
   let i = 0;
   return (
-    <Tag ref={ref} id={id} className={cn("reveal-words", className)} style={{ ["--d" as string]: `${delay}ms` }}>
+    <Tag ref={ref} id={id} className={cn("reveal-words", instant && "rv-now", className)} style={{ ["--d" as string]: `${delay}ms` }}>
       {segments.map((seg, si) => {
         const text = typeof seg === "string" ? seg : seg.text;
         const cls = typeof seg === "string" ? undefined : seg.className;

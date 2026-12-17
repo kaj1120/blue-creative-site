@@ -13,11 +13,11 @@ export function Hero() {
           <CtaPill className="h-[46px] px-5" />
         </div>
         <div className="mx-auto grid max-w-[1200px] grid-cols-1 items-start gap-8 md:grid-cols-[600px_1fr] md:grid-rows-[auto_auto] md:gap-x-[25px] md:gap-y-[53px]">
-          <Reveal variant="fade" delay={100} className="md:col-start-1 md:row-start-1 md:w-[575px]">
+          <Reveal instant variant="fade" delay={100} className="md:col-start-1 md:row-start-1 md:w-[575px]">
             <HeroTags />
           </Reveal>
-          <RevealWords as="h1" className="t-h1 text-[#141111] md:col-start-2 md:row-span-2 md:row-start-1" segments={["Messy Ops,", "\n", "Built Into", "\n", "Systems."]} mdBreaks />
-          <Reveal delay={350} className="md:col-start-1 md:row-start-2">
+          <RevealWords instant as="h1" className="t-h1 text-[#141111] md:col-start-2 md:row-span-2 md:row-start-1" segments={["Messy Ops,", "\n", "Built Into", "\n", "Systems."]} mdBreaks />
+          <Reveal instant delay={350} className="md:col-start-1 md:row-start-2">
             <p className="hidden items-center gap-2 text-[16px] font-medium uppercase leading-none tracking-[0.05em] text-[#141111] md:flex">
               <span className="scroll-track" aria-hidden>
                 <span className="scroll-tick" />

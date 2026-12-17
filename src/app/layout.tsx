@@ -29,6 +29,7 @@ export const metadata: Metadata = {
 };
 
 // Analytics only on the production deployment, so previews and local dev do not pollute the numbers.
+// lazyOnload: gtag loads after the page is idle, so it never delays rendering or blocks the main thread on load.
 const analyticsOn = process.env.VERCEL_ENV === "production" && Boolean(site.gaId);
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -41,8 +42,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Footer />
         {analyticsOn && (
           <>
-            <Script src={`https://www.googletagmanager.com/gtag/js?id=${site.gaId}`} strategy="afterInteractive" />
-            <Script id="ga4" strategy="afterInteractive">
+            <Script src={`https://www.googletagmanager.com/gtag/js?id=${site.gaId}`} strategy="lazyOnload" />
+            <Script id="ga4" strategy="lazyOnload">
               {`window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}gtag('js', new Date());gtag('config', '${site.gaId}');`}
             </Script>
           </>
