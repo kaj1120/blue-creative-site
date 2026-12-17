@@ -12,27 +12,27 @@ export function CaseHero({ c }: { c: CaseStudy }) {
   const link = c.meta.find((m) => m.href);
   return (
     <Container className="pt-8 md:pt-[60px]">
-      <Reveal variant="fade" delay={100}>
+      <Reveal instant variant="fade" delay={100}>
         <p className="t-h5 text-muted">
           <span className="text-blue">Case study</span> · {c.eyebrow}
         </p>
       </Reveal>
       <div className="mt-6 flex flex-col gap-6 md:mt-8 md:flex-row md:items-end md:justify-between">
-        <RevealWords as="h1" className="t-h2 max-w-[980px] text-ink" segments={[c.title]} delay={350} />
+        <RevealWords instant as="h1" className="t-h2 max-w-[980px] text-ink" segments={[c.title]} delay={350} />
         {link && (
-          <Reveal variant="fade" delay={300}>
+          <Reveal instant variant="fade" delay={300}>
             <a href={link.href} target="_blank" rel="noreferrer" className="t-h5 inline-flex shrink-0 items-center gap-1 text-muted transition-colors hover:text-blue">
               Project Link <ArrowUpRightIcon className="size-5" />
             </a>
           </Reveal>
         )}
       </div>
-      <Reveal variant="slide" delay={150} className="mt-8 md:mt-10">
+      <Reveal instant variant="slide" delay={150} className="mt-8 md:mt-10">
         <p className="t-h4 max-w-[860px] text-muted">{c.tagline}</p>
       </Reveal>
 
       {/* meta grid */}
-      <Reveal variant="fade" delay={500} className="mt-12 grid grid-cols-2 gap-x-8 gap-y-8 border-t border-ink/10 pt-8 md:mt-16 md:grid-cols-5 md:pt-10">
+      <Reveal instant variant="fade" delay={500} className="mt-12 grid grid-cols-2 gap-x-8 gap-y-8 border-t border-ink/10 pt-8 md:mt-16 md:grid-cols-5 md:pt-10">
         {c.meta.map((m) => (
           <div key={m.label}>
             <p className="t-p text-muted">{m.label}</p>
@@ -48,7 +48,7 @@ export function CaseHero({ c }: { c: CaseStudy }) {
       </Reveal>
 
       {/* hero media */}
-      <Reveal variant="up" delay={650} className="case-hero-media mt-10 md:mt-14" style={{ background: c.heroBg }}>
+      <Reveal instant variant="up" delay={650} className="case-hero-media mt-10 md:mt-14" style={{ background: c.heroBg }}>
         <Image
           src={c.cover.src}
           alt={c.cover.alt}

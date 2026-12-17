@@ -4,7 +4,7 @@ export const site = {
   url: "https://bluecreativeus.com",
   /** Home page <title> and default meta description (other pages set their own in their page.tsx) */
   seo: {
-    title: "Blue Creative – Shopify, Custom Systems & Web Development Agency",
+    title: "Blue Creative – Shopify, Custom Systems & Web Development",
     description:
       "Blue Creative designs and builds Shopify stores, web and mobile apps, and custom order and subscription systems, plus brand identity and technical SEO & GEO.",
   },

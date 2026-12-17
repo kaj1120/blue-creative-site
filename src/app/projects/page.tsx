@@ -5,6 +5,10 @@ import { Container } from "@/components/SectionLabel";
 import { PageTitle } from "@/components/PageHero";
 import { Reveal } from "@/components/Reveal";
 import { projects } from "@/content/projects";
+import { projectsIntro } from "@/content/pages";
+import { SectionLabel } from "@/components/SectionLabel";
+import { RevealWords } from "@/components/Reveal";
+import { ArrowRightIcon } from "@/components/Icons";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
@@ -18,8 +22,8 @@ export default function ProjectsPage() {
   return (
     <div className="pb-[100px] md:pb-[160px]">
       <PageTitle title="Cases">
-        This is the kind of work we live for—<span className="text-ink">branding</span>, <span className="text-ink">websites</span>, and{" "}
-        <span className="text-ink">digital experiences</span> that don’t just look great, but deliver real results. Scroll through a few of our favorite
+        This is the kind of work we live for—<span className="text-ink">operations systems</span>, <span className="text-ink">Shopify stores</span>,{" "}
+        <span className="text-ink">apps</span> and <span className="text-ink">brands</span> that don’t just look great, but deliver real results. Scroll through a few of our favorite
         collaborations.
       </PageTitle>
 
@@ -45,6 +49,29 @@ export default function ProjectsPage() {
               </Link>
             </Reveal>
           ))}
+        </div>
+      </Container>
+
+      <Container className="mt-[100px] md:mt-[160px]">
+        <SectionLabel>{projectsIntro.label}</SectionLabel>
+        <div className="mt-6 grid grid-cols-1 gap-10 md:mt-10 md:grid-cols-[minmax(0,540px)_1fr] md:gap-[80px]">
+          <RevealWords as="h2" className="t-h2 text-ink" segments={[projectsIntro.heading]} />
+          <Reveal variant="fade" className="flex flex-col gap-5">
+            {projectsIntro.body.map((t) => (
+              <p key={t.slice(0, 20)} className="t-p text-muted">
+                {t}
+              </p>
+            ))}
+            <ul className="mt-3 flex flex-col gap-3">
+              {projectsIntro.links.map((l) => (
+                <li key={l.href}>
+                  <Link href={l.href} prefetch={false} className="t-p inline-flex items-center gap-2 text-blue hover:underline">
+                    {l.label} <ArrowRightIcon className="size-4" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </Reveal>
         </div>
       </Container>
     </div>

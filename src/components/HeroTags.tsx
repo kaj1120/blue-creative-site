@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import Matter from "matter-js";
+import type MatterJS from "matter-js";
 import { heroTags } from "@/content/site";
 
 /**
@@ -18,8 +18,12 @@ export function HeroTags() {
     if (!box) return;
     const pills = pillRefs.current.filter(Boolean) as HTMLSpanElement[];
     let cleanup = () => {};
+    let disposed = false;
+    // Matter.js is loaded after hydration so the physics engine never delays the first paint
+    let Matter: typeof MatterJS | null = null;
 
     const run = () => {
+      if (!Matter) return;
       cleanup();
       const W = box.clientWidth;
       const H = box.clientHeight;
@@ -39,7 +43,7 @@ export function HeroTags() {
       ]);
 
       const order = pills.map((_, i) => i).sort(() => Math.random() - 0.5);
-      const bodies: Array<{ body: Matter.Body; el: HTMLSpanElement; w: number; h: number }> = [];
+      const bodies: Array<{ body: MatterJS.Body; el: HTMLSpanElement; w: number; h: number }> = [];
       const timers: number[] = [];
       order.forEach((idx, n) => {
         const el = pills[idx];
@@ -76,7 +80,7 @@ export function HeroTags() {
       };
 
       // Mouse drag (desktop only, so touch scrolling is never blocked)
-      let mc: Matter.MouseConstraint | null = null;
+      let mc: MatterJS.MouseConstraint | null = null;
       if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
         const mouse = Mouse.create(box);
         // Matter hijacks wheel + touch events; give them back to the page.
@@ -152,7 +156,11 @@ export function HeroTags() {
       };
     };
 
-    run();
+    import("matter-js").then((m) => {
+      if (disposed) return;
+      Matter = m.default;
+      run();
+    });
     let w = box.clientWidth;
     const ro = new ResizeObserver(() => {
       if (Math.abs(box.clientWidth - w) > 40) {
@@ -163,6 +171,7 @@ export function HeroTags() {
     });
     ro.observe(box);
     return () => {
+      disposed = true;
       ro.disconnect();
       cleanup();
     };

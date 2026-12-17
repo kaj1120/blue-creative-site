@@ -13,12 +13,12 @@ import { breadcrumbLd, faqLd, pageMetadata, serviceLd } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({ title: opsSeo.title, description: opsSeo.description, path: opsPath });
 
-function Section({ label, heading, children, className }: { label: string; heading: React.ComponentProps<typeof RevealWords>["segments"]; children: React.ReactNode; className?: string }) {
+function Section({ label, heading, children, className, instant }: { label: string; heading: React.ComponentProps<typeof RevealWords>["segments"]; children: React.ReactNode; className?: string; instant?: boolean }) {
   return (
     <section className={className ?? "pt-[120px] md:pt-[160px]"}>
       <Container>
         <SectionLabel>{label}</SectionLabel>
-        <RevealWords as="h2" className="t-h2 mt-6 max-w-[980px] text-ink md:mt-10" segments={heading} />
+        <RevealWords instant={instant} as="h2" className="t-h2 mt-6 max-w-[980px] text-ink md:mt-10" segments={heading} />
         <div className="mt-12 md:mt-[72px]">{children}</div>
       </Container>
     </section>
@@ -44,15 +44,15 @@ export default function OperationsSystemsPage() {
 
       {/* Hero */}
       <Container className="pt-8 md:pt-[60px]">
-        <Reveal variant="fade" delay={100}>
+        <Reveal instant variant="fade" delay={100}>
           <SectionLabel>{opsHero.label}</SectionLabel>
         </Reveal>
-        <RevealWords as="h1" className="t-title t-title-long mt-6 text-blue md:mt-10" segments={[opsHero.title[0], "\n", opsHero.title[1]]} delay={150} />
+        <RevealWords instant as="h1" className="t-title t-title-long mt-6 text-blue md:mt-10" segments={[opsHero.title[0], "\n", opsHero.title[1]]} delay={150} />
         <div className="mt-10 grid grid-cols-1 items-end gap-8 md:mt-16 md:grid-cols-[minmax(0,640px)_1fr]">
-          <Reveal delay={350}>
+          <Reveal instant delay={350}>
             <p className="t-p text-muted">{opsHero.lead}</p>
           </Reveal>
-          <Reveal delay={450} className="md:justify-self-end">
+          <Reveal instant delay={450} className="md:justify-self-end">
             <Link href="/contact" prefetch={false} className="t-p inline-flex h-[54px] items-center gap-3 rounded-pill bg-blue px-7 text-white transition-colors hover:bg-blue-deep">
               <span className="size-[7px] rounded-full bg-white" />
               {opsHero.cta}
@@ -62,7 +62,7 @@ export default function OperationsSystemsPage() {
       </Container>
 
       {/* Problems */}
-      <Section label={opsProblems.label} heading={opsProblems.heading}>
+      <Section instant label={opsProblems.label} heading={opsProblems.heading}>
         <div className="grid grid-cols-1 gap-[14px] sm:grid-cols-2 lg:grid-cols-4">
           {opsProblems.items.map((it, i) => (
             <Reveal key={it.title} variant="scale" delay={i * 80} className="rounded-[20px] bg-white p-7 md:p-8">
